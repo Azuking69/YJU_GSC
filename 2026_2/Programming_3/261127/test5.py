@@ -3,7 +3,7 @@ def my_decorator(func):
         # arg -> list
         # kwargs -> dict
         print("랩핑 함수 시작")
-        func(msg)
+        func(*args, **kwargs)
         print("랩핑 함수 종료")
 
     return wrap_func
