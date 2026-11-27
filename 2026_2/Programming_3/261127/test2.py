@@ -1,11 +1,6 @@
 def my_decorator(func):
     return func
 
-class Bar:
-    class foo:
-        ...
-    ...
-
 
 # closer function
 def test():
