@@ -1,6 +1,8 @@
 import time
+from functools import wraps
 
 def get_proceesing_time(func):
+    @wraps(func)
     def wrap(*args, **kwargs):
         start = time.perf_counter()
         func(*args, **kwargs)
