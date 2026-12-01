@@ -11,7 +11,7 @@ print(f"dimen: {obj1.ndim}\n\n")
 
 
 # 분석 포인트
-obj2 = obj1.reshape(2, 5)
+obj2 = obj1.clone().reshape(2, 5)
 
 obj2[0, 0] = 900
 print(obj2)
