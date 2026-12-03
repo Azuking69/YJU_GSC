@@ -26,3 +26,4 @@ loss_fn = MSELoss()  # 平均二乗誤差の損失関数を使う
 # for parametor in model.parameters():
 #     print(parametor)  # モデルのパラメータを表示する
 optimizer = torch.optim.SGD(model.parameters(), lr=0.1)  # 確率的勾配降下法で学習する
+
