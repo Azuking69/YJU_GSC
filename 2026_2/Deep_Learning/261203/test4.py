@@ -1,6 +1,7 @@
-import torch
-from torch import nn
-from torch.utils.data import DataLoader, TensorDataset
+import torch                                       # 1) torch 라이브러리 임포트
+from torch.utils.data import Dataset, DataLoader   # 2) Dataset, DataLoader (.utils.data)
+from torch.nn import Linear, MSELoss               # 3) Linear, MSELoss (.nn)
+from torch.optim import SGD                        # 4) SGD (.optim)
 from dlbasic import set_seed
 
 set_seed(42)
@@ -11,4 +12,7 @@ X = torch.rand(1000, 5) * torch.tensor([150.0, 5.0, 25.0, 40.0, 30.0])  # 특징
 y = (X @ TRUE_W + TRUE_B + 0.2 * torch.randn(1000)).unsqueeze(1)  # shape (1000, 1)
 X_train, X_test, y_train, y_test = X[:800], X[800:], y[:800], y[800:]  # 학습 800, 테스트 200
 
-print(X.shape, y.shape)  # (1000, 5) (1000, 1)
+
+# 2) TensorDataset으로 묶기
+dataset = TensorDataset(X_train, y_train)  
+DataLoarder(dataset, batch_size=32, shuffle=True)  # 배치사이즈 32, 셔플 True
