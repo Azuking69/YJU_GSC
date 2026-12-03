@@ -15,4 +15,10 @@ X_train, X_test, y_train, y_test = X[:800], X[800:], y[:800], y[800:]  # 학습 
 
 # 2) TensorDataset으로 묶기
 dataset = TensorDataset(X_train, y_train)  
-DataLoarder(dataset, batch_size=32, shuffle=True)  # 배치사이즈 32, 셔플 True
+dataloarder = DataLoader(dataset, batch_size=32, shuffle=False)  # 배치사이즈 32
+
+for cnt, (x, y) in enumerate(dataloarder, 1):
+    print(x, y)
+
+    if cnt ==1:
+        break
