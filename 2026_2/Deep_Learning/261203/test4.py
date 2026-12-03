@@ -17,7 +17,7 @@ train_mean, train_std = X_train.mean(dim=0), X_train.std(dim=0)  # 平均と標�
 X_train, X_test = (X_train - train_mean) / train_std, (X_test - train_mean) / train_std  # 標準化
 
 dataset = TensorDataset(X_train, y_train)
-dataloader = DataLoader(dataset, batch_size=5, shuffle=False)
+data_loader = DataLoader(dataset, batch_size=5, shuffle=False)
 
 model = torch.nn.Linear(5, 1, bias=True)  
 
@@ -27,3 +27,8 @@ loss_fn = MSELoss()  # 平均二乗誤差の損失関数を使う
 #     print(parametor)  # モデルのパラメータを表示する
 optimizer = torch.optim.SGD(model.parameters(), lr=0.1)  # 確率的勾配降下法で学習する
 
+epochs = 50
+
+for epoch in range(1, epochs + 1): # epoch
+    for x, y in data_loader:       # step
+        ...
