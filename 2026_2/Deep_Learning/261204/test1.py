@@ -1,4 +1,5 @@
 import torch
+from torch import Tensor
 from torch.utils.data import TensorDataset, DataLoader  # データを「ペアにする箱」と「束で配る係」
 from torch.nn import Linear, MSELoss   # 次のステップで使う（モデルの層／損失）※今はまだ使わない
 from torch.optim import SGD            # 次のステップで使う（更新係）  ※今はまだ使わない
@@ -25,14 +26,25 @@ loss_fn = MSELoss()  # 平均二乗誤差の損失関数を使う
 
 # for parametor in model.parameters():
 #     print(parametor)  # モデルのパラメータを表示する
-optimizer = torch.optim.SGD(model.parameters(), lr=0.1)  # 確率的勾配降下法で学習する
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01)  # 確率的勾配降下法で学習する
 
 epochs = 50
 
 for epoch in range(1, epochs + 1): # epoch
-    for x, y in data_loader:       # step
+    for input, target in data_loader:       # step
         # 예측값 -> 로스 계산
-        model(input) 
+        loss = loss_fn(model(input), target) 
+
         # 모델 -> 파라미터 -> 기울기 값을 0으로 설정
+        optimizer.zero_grad()  # 기울기 초기화
+
         # 역전파
+        loss.backward()  # 역전파
+
         # 파라미터 업데이트
+        optimizer.step()  # 파라미터 업데이트
+
+
+    with torch.no_grad():
+        loss_test: Tensor = loss_fn(model(X_test), y_test)
+        print(f"{epoch}th Train loss: {loss:.4f}, Test loss: {loss_test:.4f}")
